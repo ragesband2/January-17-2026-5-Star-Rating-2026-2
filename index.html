@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5-Star Rating 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: #fff;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #f39c12;
+            text-shadow: 0 0 10px rgba(243, 156, 18, 0.7);
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        th {
+            background: rgba(243, 156, 18, 0.3);
+            font-weight: bold;
+        }
+        
+        tr:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .profile-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            transition: all 2s ease;
+            cursor: pointer;
+            border: 3px solid transparent;
+        }
+        
+        .profile-img:hover {
+            filter: hue-rotate(180deg) saturate(1.5);
+            box-shadow: 0 0 20px rgba(243, 156, 18, 0.8);
+            transform: scale(1.1);
+            border-color: #f39c12;
+        }
+        
+        .star-rating {
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+        }
+        
+        .star {
+            font-size: 24px;
+            color: #ddd;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .star.filled {
+            color: #f39c12;
+            text-shadow: 0 0 5px rgba(243, 156, 18, 0.7);
+        }
+        
+        .star:hover {
+            transform: scale(1.2);
+        }
+        
+        .name {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .name:hover {
+            color: #f39c12;
+            text-shadow: 0 0 5px rgba(243, 156, 18, 0.7);
+        }
+        
+        .voice-controls {
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .voice-btn {
+            background: rgba(243, 156, 18, 0.3);
+            border: 1px solid #f39c12;
+            color: white;
+            padding: 8px 15px;
+            margin: 0 5px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .voice-btn:hover {
+            background: rgba(243, 156, 18, 0.5);
+            box-shadow: 0 0 10px rgba(243, 156, 18, 0.7);
+        }
+        
+        .voice-btn.active {
+            background: #f39c12;
+            color: #1a1a2e;
+        }
+        
+        .message {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(243, 156, 18, 0.9);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 5px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+            transform: translateX(150%);
+            transition: transform 0.5s ease;
+            z-index: 1000;
+        }
+        
+        .message.show {
+            transform: translateX(0);
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>5-Star Rating Table 2026</h1>
+        
+        <div class="voice-controls">
+            <button class="voice-btn active" id="femaleVoice">Boses ng Babae</button>
+            <button class="voice-btn" id="maleVoice">Boses ng Lalaki</button>
+        </div>
+        
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Larawan</th>
+                        <th>Pangalan</th>
+                        <th>Rating</th>
+                        <th>Komento</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><img src="https://picsum.photos/seed/reinalyn2026/200/200.jpg" alt="Reinalyn" class="profile-img" data-name="Reinalyn"></td>
+                        <td class="name" data-text="Si Reinalyn ay isang mabuting kaibigan.">Reinalyn</td>
+                        <td>
+                            <div class="star-rating" data-rating="5">
+                                <span class="star filled">★</span>
+                                <span class="star filled">★</span>
+                                <span class="star filled">★</span>
+                                <span class="star filled">★</span>
+                                <span class="star filled">★</span>
+                            </div>
+                        </td>
+                        <td class="comment" data-text="Napakabait at palaging tumutulong.">Napakabait at palaging tumutulong.</td>
+                    </tr>
+                    <tr>
+                        <td><img src="https://picsum.photos/seed/pearl2026/200/200.jpg" alt="Pearl" class="profile-img" data-name="Pearl"></td>
+                        <td class="name" data-text="Si Pearl ay isang masiglang tao.">Pearl</td>
+                        <td>
+                            <div class="star-rating" data-rating="4">
+                                <span class="star filled">★</span>
+                                <span class="star filled">★</span>
+                                <span class="star filled">★</span>
+                                <span class="star filled">★</span>
+                                <span class="star">★</span>
+                            </div>
+                        </td>
+                        <td class="comment" data-text="Masaya at palaging positibo.">Masaya at palaging positibo.</td>
+                    </tr>
+                    <tr>
+                        <td><img src="https://picsum.photos/seed/veronica2026/200/200.jpg" alt="Veronica" class="profile-img" data-name="Veronica"></td>
+                        <td class="name" data-text="Si Veronica ay isang matapat na kaibigan.">Veronica</td>
+                        <td>
+                            <div class="star-rating" data-rating="5">
+                                <span class="star filled">★</span>
+                                <span class="star filled">★</span>
+                                <span class="star filled">★</span>
+                                <span class="star filled">★</span>
+                                <span class="star filled">★</span>
+                            </div>
+                        </td>
+                        <td class="comment" data-text="Mapagkakatiwalaan at palaging nandyan para sa iyo.">Mapagkakatiwalaan at palaging nandyan para sa iyo.</td>
+                    </tr>
+                    <tr>
+                        <td><img src="https://picsum.photos/seed/ricel2026/200/200.jpg" alt="Ricel" class="profile-img" data-name="Ricel"></td>
+                        <td class="name" data-text="Si Ricel ay isang matalinong tao.">Ricel</td>
+                        <td>
+                            <div class="star-rating" data-rating="4">
+                                <span class="star filled">★</span>
+                                <span class="star filled">★</span>
+                                <span class="star filled">★</span>
+                                <span class="star filled">★</span>
+                                <span class="star">★</span>
+                            </div>
+                        </td>
+                        <td class="comment" data-text="Magaling sa paglutas ng problema.">Magaling sa paglutas ng problema.</td>
+                    </tr>
+                    <tr>
+                        <td><img src="https://picsum.photos/seed/reychelle2026/200/200.jpg" alt="Reychelle" class="profile-img" data-name="Reychelle"></td>
+                        <td class="name" data-text="Si Reychelle ay isang mapagmahal na kaibigan.">Reychelle</td>
+                        <td>
+                            <div class="star-rating" data-rating="5">
+                                <span class="star filled">★</span>
+                                <span class="star filled">★</span>
+                                <span class="star filled">★</span>
+                                <span class="star filled">★</span>
+                                <span class="star filled">★</span>
+                            </div>
+                        </td>
+                        <td class="comment" data-text="Palaging nag-aalaga sa mga kaibigan.">Palaging nag-aalaga sa mga kaibigan.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="footer">
+            <p>© 2026 5-Star Rating System. Lahat ng karapatan ay nakalaan.</p>
+        </div>
+    </div>
+    
+    <div class="message" id="message"></div>
+    
+    <script>
+        // Voice settings
+        let femaleVoiceURI = null;
+        let maleVoiceURI = null;
+        let currentVoice = 'female';
+        
+        // Get available voices
+        function loadVoices() {
+            const voices = speechSynthesis.getVoices();
+            
+            // Find Filipino voices if available, otherwise use English
+            femaleVoiceURI = voices.find(voice => voice.name.includes('Filipino') && voice.gender === 'female') || 
+                            voices.find(voice => voice.name.includes('female')) || 
+                            voices[0];
+                            
+            maleVoiceURI = voices.find(voice => voice.name.includes('Filipino') && voice.gender === 'male') || 
+                          voices.find(voice => voice.name.includes('male')) || 
+                          voices[1];
+        }
+        
+        // Load voices when available
+        if (speechSynthesis.onvoiceschanged !== undefined) {
+            speechSynthesis.onvoiceschanged = loadVoices;
+        }
+        
+        // Initial load
+        loadVoices();
+        
+        // Show message function
+        function showMessage(text) {
+            const messageEl = document.getElementById('message');
+            messageEl.textContent = text;
+            messageEl.classList.add('show');
+            
+            setTimeout(() => {
+                messageEl.classList.remove('show');
+            }, 3000);
+        }
+        
+        // Text to speech function
+        function speakText(text) {
+            if (speechSynthesis.speaking) {
+                speechSynthesis.cancel();
+            }
+            
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'tl-PH'; // Tagalog language
+            
+            if (currentVoice === 'female' && femaleVoiceURI) {
+                utterance.voice = femaleVoiceURI;
+            } else if (currentVoice === 'male' && maleVoiceURI) {
+                utterance.voice = maleVoiceURI;
+            }
+            
+            utterance.rate = 0.9;
+            utterance.pitch = currentVoice === 'female' ? 1.1 : 0.9;
+            
+            speechSynthesis.speak(utterance);
+            showMessage(`Nagsasalita: ${text.substring(0, 30)}...`);
+        }
+        
+        // Voice control buttons
+        document.getElementById('femaleVoice').addEventListener('click', function() {
+            currentVoice = 'female';
+            document.querySelectorAll('.voice-btn').forEach(btn => btn.classList.remove('active'));
+            this.classList.add('active');
+            speakText("Boses ng babae ang napili.");
+        });
+        
+        document.getElementById('maleVoice').addEventListener('click', function() {
+            currentVoice = 'male';
+            document.querySelectorAll('.voice-btn').forEach(btn => btn.classList.remove('active'));
+            this.classList.add('active');
+            speakText("Boses ng lalaki ang napili.");
+        });
+        
+        // Profile image click event
+        document.querySelectorAll('.profile-img').forEach(img => {
+            img.addEventListener('click', function() {
+                const name = this.getAttribute('data-name');
+                speakText(`Ito si ${name}. Isang mahalagang tao sa buhay ko.`);
+            });
+        });
+        
+        // Name click event
+        document.querySelectorAll('.name').forEach(name => {
+            name.addEventListener('click', function() {
+                const text = this.getAttribute('data-text');
+                speakText(text);
+            });
+        });
+        
+        // Comment click event
+        document.querySelectorAll('.comment').forEach(comment => {
+            comment.addEventListener('click', function() {
+                const text = this.getAttribute('data-text');
+                speakText(text);
+            });
+        });
+        
+        // Star rating click event
+        document.querySelectorAll('.star-rating').forEach(rating => {
+            const stars = rating.querySelectorAll('.star');
+            const currentRating = parseInt(rating.getAttribute('data-rating'));
+            
+            stars.forEach((star, index) => {
+                star.addEventListener('click', function() {
+                    const newRating = index + 1;
+                    rating.setAttribute('data-rating', newRating);
+                    
+                    // Update star display
+                    stars.forEach((s, i) => {
+                        if (i < newRating) {
+                            s.classList.add('filled');
+                        } else {
+                            s.classList.remove('filled');
+                        }
+                    });
+                    
+                    speakText(`Rating ay ${newRating} sa 5.`);
+                });
+            });
+        });
+        
+        // Initial welcome message
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                speakText("Maligayang pagdating sa 5-Star Rating Table para sa 2026. Mag-click sa anumang salita o larawan upang marinig ang mga ito.");
+            }, 500);
+        });
+    </script>
+</body>
+</html>
